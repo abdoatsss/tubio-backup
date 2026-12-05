@@ -29,8 +29,8 @@ android {
         minSdkVersion 21 // Android TV starts at API 21
         targetSdkVersion project.properties.compileSdkVersion
         missingDimensionStrategy 'default', 'stfdroid'
-        versionCode 2477
-        versionName "1.0.0"
+        versionCode 2478
+        versionName "1.0.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "long", "TIMESTAMP", System.currentTimeMillis() + "L"
 
@@ -60,17 +60,28 @@ android {
         }
     }
 
+    // TUBIO signing. Official releases are signed with the private Tubio key, supplied either by
+    // keystore.properties (local, gitignored) or by TUBIO_* environment variables (GitHub Actions secrets).
+    // Contributors don't need it: debug builds use their own debug key and install as app.tubio.debug.
+    def releaseKey = [
+            storeFile    : System.getenv("TUBIO_KEYSTORE_FILE") ?: keystoreProperties['storeFile'],
+            storePassword: System.getenv("TUBIO_KEYSTORE_PASSWORD") ?: keystoreProperties['storePassword'],
+            keyAlias     : System.getenv("TUBIO_KEY_ALIAS") ?: keystoreProperties['keyAlias'],
+            keyPassword  : System.getenv("TUBIO_KEY_PASSWORD") ?: keystoreProperties['keyPassword'],
+    ]
+    def hasReleaseKey = releaseKey.storeFile && releaseKey.storePassword && releaseKey.keyAlias && releaseKey.keyPassword
+
     signingConfigs {
         release {
-            if (keystorePropertiesFile.exists()) {
-                storeFile = file(keystoreProperties['storeFile'])
-                storePassword = keystoreProperties['storePassword']
-                keyAlias = keystoreProperties['keyAlias']
-                keyPassword = keystoreProperties['keyPassword']
+            if (hasReleaseKey) {
+                storeFile = rootProject.file(releaseKey.storeFile)
+                storePassword = releaseKey.storePassword
+                keyAlias = releaseKey.keyAlias
+                keyPassword = releaseKey.keyPassword
             }
         }
     }
-    
+
     buildTypes {
         release {
             // Enable minification
@@ -79,19 +90,18 @@ android {
 
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
-            if (keystorePropertiesFile.exists()) {
+            if (hasReleaseKey) {
                 signingConfig signingConfigs.release
             } else {
-                // TUBIO: no release key yet -> sign with the debug key, so a release build installs over the
-                // sideloaded debug build (same signature, sign-in kept). Use your own keystore.properties to publish.
+                // No Tubio key: sign with the local debug key so the APK still installs for testing.
+                // Such an APK can't update an official Tubio install (different signature).
                 signingConfig signingConfigs.debug
             }
         }
-        // Use same key for release and debug for testing
         debug {
-            if (keystorePropertiesFile.exists()) {
-                signingConfig signingConfigs.release
-            }
+            // Installs next to the official app instead of clashing with it
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
         }
     }
 

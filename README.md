@@ -34,22 +34,27 @@ Tubio is built on SmartTube's infrastructure: its YouTube client libraries ([Med
 2. Install it with your TV's file manager, or over the network with adb:
    ```bash
    adb connect <tv-ip>:5555
-   adb install -r Tubio_1.0.0_armeabi-v7a.apk
+   adb install -r Tubio_1.0.1_armeabi-v7a.apk
    ```
 
 Tubio runs on Android TV / Google TV 5.0 (API 21) and newer.
 
-## Build
+> Installed 1.0.0? It was signed with a temporary key. Uninstall it once before installing 1.0.1 or later; from then on updates install normally.
+
+## Build and contribute
 
 Requirements: JDK 17 and the Android SDK.
 
 ```bash
 git clone --recurse-submodules https://github.com/abdoatsss/tubio.git
 cd tubio
-./gradlew :smarttubetv:assembleRelease
+./gradlew :smarttubetv:assembleDebug
 ```
 
-APKs land in `smarttubetv/build/outputs/apk/release/`. Without a `keystore.properties` file the release build is signed with your local debug key. To sign with your own key, create `keystore.properties` in the project root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
+- **Debug builds** (`smarttubetv/build/outputs/apk/debug/`) are signed with your own local debug key and use the app ID `app.tubio.debug`, so they install next to the official Tubio instead of replacing it. This is all you need to work on Tubio.
+- **Release builds** (`./gradlew :smarttubetv:assembleRelease`) are signed with the private Tubio key when it is available, and with your debug key otherwise. A release build signed with another key can't update an official install.
+- **Official releases** are built by GitHub Actions when a maintainer pushes a version tag (`v*`). The signing key lives only in the repository secrets; it is never committed and contributors never need it.
+- Every pull request is built by CI, and the debug APK is attached to the run.
 
 If playback fails after unusual builds, run `./gradlew clean` first: the player's generated protocol classes must be rebuilt together.
 
