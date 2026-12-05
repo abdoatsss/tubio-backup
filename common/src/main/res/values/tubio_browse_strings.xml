@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TUBIO:BROWSE -->
+    <string name="tubio_header_more">More</string>
+    <string name="tubio_header_live">Live</string>
+    <string name="tubio_browse_search">Search</string>
+    <string name="tubio_browse_guest">Guest</string>
+    <string name="tubio_browse_group_pinned">Channels &amp; Playlists</string>
+</resources>
