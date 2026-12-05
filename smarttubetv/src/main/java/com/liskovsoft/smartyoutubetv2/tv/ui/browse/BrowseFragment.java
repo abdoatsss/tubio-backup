@@ -43,6 +43,7 @@ import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.ProgressBarManager
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.browse.NavigateTitleView;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.browse.TubioSpotlightView;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.browse.TubioTabCapsule;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import androidx.leanback.widget.ObjectAdapter;
 
@@ -132,6 +133,13 @@ public class BrowseFragment extends BrowseSupportFragment implements BrowseView,
         mCapsule = ((NavigateTitleView) getTitleView()).getTabCapsule();
 
         if (mCapsule == null) {
+            return;
+        }
+
+        // TUBIO: users can switch the tab bar off (Settings > Appearance). The sidebar (LEFT / BACK) still has every section.
+        if (MainUIData.instance(getContext()).isUiTweakEnabled(MainUIData.UI_TWEAK_HIDE_TAB_BAR)) {
+            mCapsule.setVisibility(View.GONE);
+            mCapsule = null;
             return;
         }
 

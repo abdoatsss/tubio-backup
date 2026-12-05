@@ -8,6 +8,6 @@
         <clip><shape><corners android:radius="4dp"/><solid android:color="@color/tubio_progress_buffer"/></shape></clip>
     </item>
     <item android:id="@android:id/progress">
-        <clip><shape><corners android:radius="4dp"/><solid android:color="@color/tubio_progress_fill"/></shape></clip>
+        <clip><shape><corners android:radius="4dp"/><solid android:color="?attr/tubioAccent"/></shape></clip>
     </item>
 </layer-list>

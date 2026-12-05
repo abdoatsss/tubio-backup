@@ -21,7 +21,7 @@
     <item android:bottom="4dp">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/tubio_browse_capsule_radius"/>
-            <solid android:color="@color/tubio_browse_capsule_fill"/>
+            <solid android:color="?attr/tubioCapsuleFill"/>
         </shape>
     </item>
     <!-- top specular sheen -->

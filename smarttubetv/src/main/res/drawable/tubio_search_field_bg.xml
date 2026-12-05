@@ -4,7 +4,7 @@
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="28dp"/>
-            <solid android:color="@color/tubio_glass_fill_light"/>
+            <solid android:color="?attr/tubioGlassFillLight"/>
         </shape>
     </item>
     <item>

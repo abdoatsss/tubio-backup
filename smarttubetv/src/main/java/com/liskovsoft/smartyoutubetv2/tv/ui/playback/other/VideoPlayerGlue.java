@@ -159,9 +159,17 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
 
     @Override
     protected void onCreatePrimaryActions(ArrayObjectAdapter adapter) {
-        // TUBIO: no big round transport buttons. Play/pause = OK on the progress bar (or media keys), left/right seeks,
-        // previous/next/play-pause live in the "More" menu (hardware media keys still work, see onKey).
-        // Only the optional extras the user enabled are shown here, as small icons left of the secondary cluster.
+        // TUBIO: small icons (no big round transport row). Previous / play-pause / next follow "Setup player buttons"
+        // like every other button; whatever is switched off stays reachable from the "More" menu (and media keys).
+        if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PREVIOUS)) {
+            adapter.add(mSkipPreviousAction);
+        }
+        if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE)) {
+            super.onCreatePrimaryActions(adapter); // adds the play/pause action the base glue keeps in sync
+        }
+        if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_NEXT)) {
+            adapter.add(mSkipNextAction);
+        }
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_REPEAT_MODE)) {
             adapter.add(mActions.get(R.id.action_repeat));
         }
@@ -542,17 +550,23 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     private void showMoreDialog() {
         List<OptionItem> options = new ArrayList<>();
 
-        // TUBIO: transport controls that were removed from the bar
-        options.add(createMoreOption(getContext().getString(isPlaying() ? R.string.lb_playback_controls_pause : R.string.lb_playback_controls_play),
-                null, this::togglePlayback));
-        options.add(createMoreOption(getContext().getString(R.string.lb_playback_controls_skip_previous), null, this::previous));
-        CharSequence nextLabel = mSkipNextAction.getLabel1();
-        options.add(createMoreOption(getContext().getString(R.string.lb_playback_controls_skip_next),
-                nextLabel != null && !nextLabel.toString().equals(getContext().getString(R.string.lb_playback_controls_skip_next)) ? nextLabel : null,
-                this::next));
-
         ObjectAdapter primary = getControlsRow().getPrimaryActionsAdapter();
         ObjectAdapter secondary = getControlsRow().getSecondaryActionsAdapter();
+
+        // TUBIO: transport controls the user switched off in "Setup player buttons"
+        if (!mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE)) {
+            options.add(createMoreOption(getContext().getString(isPlaying() ? R.string.lb_playback_controls_pause : R.string.lb_playback_controls_play),
+                    null, this::togglePlayback));
+        }
+        if (!isInAdapter(primary, mSkipPreviousAction)) {
+            options.add(createMoreOption(getContext().getString(R.string.lb_playback_controls_skip_previous), null, this::previous));
+        }
+        if (!isInAdapter(primary, mSkipNextAction)) {
+            CharSequence nextLabel = mSkipNextAction.getLabel1();
+            options.add(createMoreOption(getContext().getString(R.string.lb_playback_controls_skip_next),
+                    nextLabel != null && !nextLabel.toString().equals(getContext().getString(R.string.lb_playback_controls_skip_next)) ? nextLabel : null,
+                    this::next));
+        }
 
         for (Action action : mActions.values()) {
             if (isInAdapter(primary, action) || isInAdapter(secondary, action) || TextUtils.isEmpty(action.getLabel1())) {

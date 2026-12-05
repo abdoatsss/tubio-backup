@@ -43,6 +43,8 @@ import java.util.List;
 import java.util.Map;
 
 public abstract class MultipleRowsFragment extends RowsSupportFragment implements VideoSection {
+    private final SpotlightEveryRowHelper mEveryRowHelper = new SpotlightEveryRowHelper();
+    private boolean mSpotlightEveryRow;
     private static final String TAG = MultipleRowsFragment.class.getSimpleName();
     private UriBackgroundManager mBackgroundManager;
     private ArrayObjectAdapter mRowsAdapter;
@@ -65,6 +67,7 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
         mCardPresenter = new VideoCardPresenter();
         mShortsPresenter = new ShortsCardPresenter();
         mBackgroundManager = ((LeanbackActivity) getActivity()).getBackgroundManager();
+        mSpotlightEveryRow = SpotlightEveryRowHelper.isEnabled(getContext());
 
         setupAdapter();
         setupEventListeners();
@@ -111,7 +114,13 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
             return;
         }
 
-        boolean heroRow = getSelectedPosition() <= (mChannelHeaderCallback != null ? 1 : 0);
+        // TUBIO: "Big title on every row": every row is the hero row, rows above it fade out
+        boolean heroRow = mSpotlightEveryRow || getSelectedPosition() <= (mChannelHeaderCallback != null ? 1 : 0);
+
+        if (mSpotlightEveryRow) {
+            mEveryRowHelper.attach(getVerticalGridView());
+            mEveryRowHelper.setFirstVisiblePosition(Math.max(getSelectedPosition(), 0));
+        }
 
         if (heroRow != mHeroRowSelected) {
             mHeroRowSelected = heroRow;

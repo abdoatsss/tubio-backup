@@ -49,6 +49,8 @@ public class VideoGridFragment extends GridFragment implements VideoSection {
     private float mVideoGridScale;
     private final Runnable mRestoreTask = this::restorePosition;
     private int mColumns = 1;
+    private final SpotlightEveryRowHelper mEveryRowHelper = new SpotlightEveryRowHelper();
+    private boolean mSpotlightEveryRow;
     private int mBaseAlignment = -1; // TUBIO: regular grid window alignment (hero off / lower rows)
     private int mBaseAlignOffset;
     private float mBaseAlignPercent;
@@ -70,6 +72,7 @@ public class VideoGridFragment extends GridFragment implements VideoSection {
         mCardPresenter = isShorts() ? new ShortsCardPresenter() : new VideoCardPresenter();
         mBackgroundManager = ((LeanbackActivity) getActivity()).getBackgroundManager();
         mVideoGridScale = MainUIData.instance(getActivity()).getVideoGridScale();
+        mSpotlightEveryRow = SpotlightEveryRowHelper.isEnabled(getActivity());
 
         setupAdapter();
         setupEventListeners();
@@ -163,7 +166,14 @@ public class VideoGridFragment extends GridFragment implements VideoSection {
             return;
         }
 
-        boolean heroRow = Math.max(getSelectedPosition(), 0) < mColumns;
+        int position = Math.max(getSelectedPosition(), 0);
+        // TUBIO: "Big title on every row": the focused grid row stays under the hero, rows above it fade out
+        boolean heroRow = mSpotlightEveryRow || position < mColumns;
+
+        if (mSpotlightEveryRow) {
+            mEveryRowHelper.attach(getBrowseGrid());
+            mEveryRowHelper.setFirstVisiblePosition(position - position % mColumns);
+        }
 
         if (heroRow != mHeroRowSelected) {
             mHeroRowSelected = heroRow;

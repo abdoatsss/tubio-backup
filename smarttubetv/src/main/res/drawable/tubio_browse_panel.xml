@@ -4,7 +4,7 @@
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/tubio_browse_panel_radius"/>
-            <solid android:color="@color/tubio_browse_panel_fill"/>
+            <solid android:color="?attr/tubioPanelFill"/>
         </shape>
     </item>
     <item>

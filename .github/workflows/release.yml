@@ -83,7 +83,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APKS="$(ls smarttubetv/build/outputs/apk/release/*.apk) smarttubetv/build/outputs/apk/release/tubio.json"
+          # Fixed name for Downloader codes / short links: .../releases/latest/download/Tubio.apk always installs
+          # (universal APK, so 32-bit Fire TV sticks and 64-bit boxes both work).
+          cp smarttubetv/build/outputs/apk/release/*_universal.apk "$RUNNER_TEMP/Tubio.apk"
+          APKS="$(ls smarttubetv/build/outputs/apk/release/*.apk) smarttubetv/build/outputs/apk/release/tubio.json $RUNNER_TEMP/Tubio.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $APKS --clobber
           else
