@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">再生</string>
+    <string name="tubio_settings_subtitles_audio">字幕と音声</string>
+    <string name="tubio_settings_appearance">外観</string>
+    <string name="tubio_settings_link_phone">スマートフォンとリモコンをリンク</string>
+    <string name="tubio_settings_advanced">詳細設定</string>
+    <string name="tubio_settings_advanced_more">詳細設定…</string>
+</resources>

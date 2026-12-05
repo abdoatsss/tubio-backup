@@ -46,6 +46,7 @@ public class ExoPlayerController implements Player.EventListener, LiveStateProvi
     private final Context mContext;
     private final ExoMediaSourceFactory mMediaSourceFactory;
     private final TrackSelectorManager mTrackSelectorManager;
+    private boolean mAdaptiveVideo; // TUBIO: adaptive video ladder for the source being opened
     private final TrackInfoFormatter2 mTrackFormatter;
     private boolean mOnSourceChanged;
     private WeakReference<Video> mVideo;
@@ -80,11 +81,13 @@ public class ExoPlayerController implements Player.EventListener, LiveStateProvi
     }
 
     public void openSabr(MediaItemFormatInfo formatInfo) {
+        mAdaptiveVideo = !formatInfo.isLive(); // TUBIO: start low, step up (VOD)
         MediaSource mediaSource = mMediaSourceFactory.fromSabrFormatInfo(formatInfo);
         openMediaSource(mediaSource);
     }
 
     public void openDash(MediaItemFormatInfo formatInfo) {
+        mAdaptiveVideo = !formatInfo.isLive(); // TUBIO: start low, step up (VOD)
         MediaSource mediaSource = mMediaSourceFactory.fromDashFormatInfo(formatInfo);
         openMediaSource(mediaSource);
     }
@@ -147,6 +150,8 @@ public class ExoPlayerController implements Player.EventListener, LiveStateProvi
         resetPlayerState(); // fixes occasional video artifacts and problems with quality switching
         setQualityInfo("");
 
+        mTrackSelectorManager.setAdaptiveVideoEnabled(mAdaptiveVideo);
+        mAdaptiveVideo = false;
         mTrackSelectorManager.setMergedSource(mediaSource instanceof MergingMediaSource);
         mTrackSelectorManager.invalidate();
         mOnSourceChanged = true;

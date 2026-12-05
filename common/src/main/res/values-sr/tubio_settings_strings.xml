@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Репродукција</string>
+    <string name="tubio_settings_subtitles_audio">Титлови и звук</string>
+    <string name="tubio_settings_appearance">Изглед</string>
+    <string name="tubio_settings_link_phone">Повежи телефон и даљински</string>
+    <string name="tubio_settings_advanced">Напредно</string>
+    <string name="tubio_settings_advanced_more">Напредно…</string>
+</resources>

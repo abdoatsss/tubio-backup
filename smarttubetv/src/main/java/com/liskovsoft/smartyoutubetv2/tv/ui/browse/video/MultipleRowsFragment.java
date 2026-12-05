@@ -101,6 +101,13 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
 
     private void onSpotlightSelection(Video video) {
         if (!isSpotlightEnabled()) {
+            // no hero layout here: dimmed backdrop only (art behind the rows, no text)
+            SpotlightHost backdropHost = GridFragmentHelper.findSpotlightHost(this);
+
+            if (backdropHost != null) {
+                backdropHost.onSpotlightVideo(video, false);
+            }
+
             return;
         }
 
@@ -114,8 +121,10 @@ public abstract class MultipleRowsFragment extends RowsSupportFragment implement
             }
         }
 
-        if (getParentFragment() instanceof SpotlightHost) {
-            ((SpotlightHost) getParentFragment()).onSpotlightVideo(video, heroRow);
+        SpotlightHost host = GridFragmentHelper.findSpotlightHost(this);
+
+        if (host != null) {
+            host.onSpotlightVideo(video, heroRow);
         }
     }
 

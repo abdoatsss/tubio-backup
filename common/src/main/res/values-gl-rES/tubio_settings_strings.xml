@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Reprodución</string>
+    <string name="tubio_settings_subtitles_audio">Lendas e audio</string>
+    <string name="tubio_settings_appearance">Aparencia</string>
+    <string name="tubio_settings_link_phone">Vincular teléfono e mando</string>
+    <string name="tubio_settings_advanced">Avanzado</string>
+    <string name="tubio_settings_advanced_more">Avanzado…</string>
+</resources>

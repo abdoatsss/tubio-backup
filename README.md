@@ -20,10 +20,10 @@ Tubio is built on SmartTube's infrastructure: its YouTube client libraries ([Med
 - **Only the essentials up front.** Less-used sections (Shorts, Trending, Kids, Sports, Live, Gaming, News, Music, Channels and more) live in a **More** grid instead of crowding the menu.
 - **Who's watching?** A profile picker at launch, with a large avatar per signed-in account and a Guest profile.
 - **Sign in with your phone.** Scan a QR code (drawn on the TV, never sent to a third-party service) or enter a short code. The QR code only appears when you add a profile.
-- **Link your phone for casting.** Pair the YouTube app on your phone with a TV code and send videos to Tubio, with your phone working as a remote.
+- **Cast from your phone.** On the same Wi-Fi, Tubio can appear in the YouTube app's cast menu. You can also pair with a TV code. Your phone then works as a remote.
 - **A quieter player.** One-line title, a thin progress bar with remaining time, small icons, and compact pop-up menus for subtitles, audio tracks and playback speed.
 - **Clean cards.** One-line titles, "Channel · 4d ago" subtitles, no view counts, no badges shouting at you.
-- **Fast on modest hardware.** No live blur or heavy effects: the glass look is drawn with cheap gradients. Tubio also prefetches the stream info of the video you are resting on, so playback starts quicker.
+- **Fast on modest hardware.** No live blur or heavy effects: the glass look is drawn with cheap gradients. Tubio also prefetches the stream info of the video you are resting on, and starts playback at a quality your connection fills quickly, stepping up to your chosen quality within seconds.
 
 ## Install
 
@@ -34,10 +34,12 @@ Tubio is built on SmartTube's infrastructure: its YouTube client libraries ([Med
 2. Install it with your TV's file manager, or over the network with adb:
    ```bash
    adb connect <tv-ip>:5555
-   adb install -r Tubio_1.0.1_armeabi-v7a.apk
+   adb install -r Tubio_1.0.2_armeabi-v7a.apk
    ```
 
 Tubio runs on Android TV / Google TV 5.0 (API 21) and newer.
+
+Once installed, Tubio checks GitHub Releases for new versions and offers to update itself (Settings > About).
 
 > Installed 1.0.0? It was signed with a temporary key. Uninstall it once before installing 1.0.1 or later; from then on updates install normally.
 

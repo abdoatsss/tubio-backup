@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Afspelen</string>
+    <string name="tubio_settings_subtitles_audio">Ondertitels en audio</string>
+    <string name="tubio_settings_appearance">Weergave</string>
+    <string name="tubio_settings_link_phone">Telefoon en afstandsbediening koppelen</string>
+    <string name="tubio_settings_advanced">Geavanceerd</string>
+    <string name="tubio_settings_advanced_more">Geavanceerd…</string>
+</resources>

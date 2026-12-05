@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Atskaņošana</string>
+    <string name="tubio_settings_subtitles_audio">Subtitri un audio</string>
+    <string name="tubio_settings_appearance">Izskats</string>
+    <string name="tubio_settings_link_phone">Savienot tālruni un tālvadības pulti</string>
+    <string name="tubio_settings_advanced">Papildu</string>
+    <string name="tubio_settings_advanced_more">Papildu…</string>
+</resources>

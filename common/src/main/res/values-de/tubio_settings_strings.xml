@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Wiedergabe</string>
+    <string name="tubio_settings_subtitles_audio">Untertitel &amp; Audio</string>
+    <string name="tubio_settings_appearance">Darstellung</string>
+    <string name="tubio_settings_link_phone">Handy &amp; Fernbedienung koppeln</string>
+    <string name="tubio_settings_advanced">Erweitert</string>
+    <string name="tubio_settings_advanced_more">Erweitert…</string>
+</resources>

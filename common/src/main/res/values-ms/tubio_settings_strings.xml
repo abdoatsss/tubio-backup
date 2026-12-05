@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Main balik</string>
+    <string name="tubio_settings_subtitles_audio">Sari kata &amp; Audio</string>
+    <string name="tubio_settings_appearance">Penampilan</string>
+    <string name="tubio_settings_link_phone">Pautkan telefon &amp; kawalan jauh</string>
+    <string name="tubio_settings_advanced">Lanjutan</string>
+    <string name="tubio_settings_advanced_more">Lanjutan…</string>
+</resources>

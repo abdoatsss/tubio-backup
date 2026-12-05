@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">प्लेबैक</string>
+    <string name="tubio_settings_subtitles_audio">सबटाइटल और ऑडियो</string>
+    <string name="tubio_settings_appearance">दिखावट</string>
+    <string name="tubio_settings_link_phone">फ़ोन और रिमोट लिंक करें</string>
+    <string name="tubio_settings_advanced">उन्नत</string>
+    <string name="tubio_settings_advanced_more">उन्नत…</string>
+</resources>

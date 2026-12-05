@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Atkūrimas</string>
+    <string name="tubio_settings_subtitles_audio">Subtitrai ir garsas</string>
+    <string name="tubio_settings_appearance">Išvaizda</string>
+    <string name="tubio_settings_link_phone">Susieti telefoną ir nuotolinio valdymo pultą</string>
+    <string name="tubio_settings_advanced">Išplėstiniai</string>
+    <string name="tubio_settings_advanced_more">Išplėstiniai…</string>
+</resources>

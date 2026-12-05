@@ -48,25 +48,31 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
     public void show() {
         AppDialogPresenter settingsPresenter = AppDialogPresenter.instance(getContext());
 
-        appendTopButtonsCategory(settingsPresenter);
+        // Essentials first
+        SettingsGrouping.appendButton(getContext(), settingsPresenter, getContext().getString(R.string.settings_language_country),
+                () -> LanguageSettingsPresenter.instance(getContext()).show());
         appendColorScheme(settingsPresenter);
-        if (Build.VERSION.SDK_INT > 19) {
-            appendCardTextScrollSpeed(settingsPresenter);
-        }
-        appendCardPreviews(settingsPresenter);
-        appendCardStyle(settingsPresenter);
-        appendThumbSource(settingsPresenter);
-        //appendCardTitleLines(settingsPresenter);
-        appendChannelSortingCategory(settingsPresenter);
-        //appendPlaylistsCategoryStyle(settingsPresenter);
         appendScaleUI(settingsPresenter);
         if (Build.VERSION.SDK_INT > 19) {
             appendVideoGridScale(settingsPresenter);
         }
-        //appendTimeFormatCategory(settingsPresenter);
-        appendMiscCategory(settingsPresenter);
 
-        settingsPresenter.showDialog(getContext().getString(R.string.dialog_main_ui), mOnFinish);
+        // The long tail
+        SettingsGrouping.appendAdvanced(getContext(), settingsPresenter,
+                getContext().getString(R.string.tubio_settings_appearance) + " - " + getContext().getString(R.string.tubio_settings_advanced),
+                mOnFinish, dialog -> {
+            appendTopButtonsCategory(dialog);
+            if (Build.VERSION.SDK_INT > 19) {
+                appendCardTextScrollSpeed(dialog);
+            }
+            appendCardPreviews(dialog);
+            appendCardStyle(dialog);
+            appendThumbSource(dialog);
+            appendChannelSortingCategory(dialog);
+            appendMiscCategory(dialog);
+        });
+
+        settingsPresenter.showDialog(getContext().getString(R.string.tubio_settings_appearance), mOnFinish);
     }
 
     private void appendTopButtonsCategory(AppDialogPresenter settingsPresenter) {

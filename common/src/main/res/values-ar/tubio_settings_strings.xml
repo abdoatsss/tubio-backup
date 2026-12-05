@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">التشغيل</string>
+    <string name="tubio_settings_subtitles_audio">الترجمة والصوت</string>
+    <string name="tubio_settings_appearance">المظهر</string>
+    <string name="tubio_settings_link_phone">ربط الهاتف وجهاز التحكم</string>
+    <string name="tubio_settings_advanced">متقدّم</string>
+    <string name="tubio_settings_advanced_more">متقدّم…</string>
+</resources>

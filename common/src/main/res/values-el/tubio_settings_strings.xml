@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Αναπαραγωγή</string>
+    <string name="tubio_settings_subtitles_audio">Υπότιτλοι και ήχος</string>
+    <string name="tubio_settings_appearance">Εμφάνιση</string>
+    <string name="tubio_settings_link_phone">Σύνδεση τηλεφώνου και χειριστηρίου</string>
+    <string name="tubio_settings_advanced">Για προχωρημένους</string>
+    <string name="tubio_settings_advanced_more">Για προχωρημένους…</string>
+</resources>

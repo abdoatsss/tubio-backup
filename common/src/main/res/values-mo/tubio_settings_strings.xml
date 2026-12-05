@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Redare</string>
+    <string name="tubio_settings_subtitles_audio">Subtitrări și audio</string>
+    <string name="tubio_settings_appearance">Aspect</string>
+    <string name="tubio_settings_link_phone">Asociază telefonul și telecomanda</string>
+    <string name="tubio_settings_advanced">Avansat</string>
+    <string name="tubio_settings_advanced_more">Avansat…</string>
+</resources>

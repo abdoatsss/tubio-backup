@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TUBIO:SETTINGS -->
+    <string name="tubio_settings_playback">Playback</string>
+    <string name="tubio_settings_subtitles_audio">Subtitles &amp; Audio</string>
+    <string name="tubio_settings_appearance">Appearance</string>
+    <string name="tubio_settings_link_phone">Link phone &amp; remote</string>
+    <string name="tubio_settings_advanced">Advanced</string>
+    <string name="tubio_settings_advanced_more">Advanced…</string>
+</resources>

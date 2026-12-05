@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">播放</string>
+    <string name="tubio_settings_subtitles_audio">字幕和音訊</string>
+    <string name="tubio_settings_appearance">外觀</string>
+    <string name="tubio_settings_link_phone">連結手機和遙控器</string>
+    <string name="tubio_settings_advanced">進階</string>
+    <string name="tubio_settings_advanced_more">進階…</string>
+</resources>

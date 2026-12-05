@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">ప్లేబ్యాక్</string>
+    <string name="tubio_settings_subtitles_audio">ఉపశీర్షికలు &amp; ఆడియో</string>
+    <string name="tubio_settings_appearance">రూపం</string>
+    <string name="tubio_settings_link_phone">ఫోన్ &amp; రిమోట్‌ను లింక్ చేయండి</string>
+    <string name="tubio_settings_advanced">అధునాతన</string>
+    <string name="tubio_settings_advanced_more">అధునాతన…</string>
+</resources>

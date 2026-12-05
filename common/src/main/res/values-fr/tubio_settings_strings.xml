@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Lecture</string>
+    <string name="tubio_settings_subtitles_audio">Sous-titres et audio</string>
+    <string name="tubio_settings_appearance">Apparence</string>
+    <string name="tubio_settings_link_phone">Associer téléphone et télécommande</string>
+    <string name="tubio_settings_advanced">Avancé</string>
+    <string name="tubio_settings_advanced_more">Avancé…</string>
+</resources>

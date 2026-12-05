@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Oynatma</string>
+    <string name="tubio_settings_subtitles_audio">Altyazı ve Ses</string>
+    <string name="tubio_settings_appearance">Görünüm</string>
+    <string name="tubio_settings_link_phone">Telefon ve uzaktan kumandayı bağla</string>
+    <string name="tubio_settings_advanced">Gelişmiş</string>
+    <string name="tubio_settings_advanced_more">Gelişmiş…</string>
+</resources>

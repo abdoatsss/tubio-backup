@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Lejátszás</string>
+    <string name="tubio_settings_subtitles_audio">Feliratok és hang</string>
+    <string name="tubio_settings_appearance">Megjelenés</string>
+    <string name="tubio_settings_link_phone">Telefon és távirányító társítása</string>
+    <string name="tubio_settings_advanced">Speciális</string>
+    <string name="tubio_settings_advanced_more">Speciális…</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Toisto</string>
+    <string name="tubio_settings_subtitles_audio">Tekstitys ja ääni</string>
+    <string name="tubio_settings_appearance">Ulkoasu</string>
+    <string name="tubio_settings_link_phone">Yhdistä puhelin ja kaukosäädin</string>
+    <string name="tubio_settings_advanced">Lisäasetukset</string>
+    <string name="tubio_settings_advanced_more">Lisäasetukset…</string>
+</resources>

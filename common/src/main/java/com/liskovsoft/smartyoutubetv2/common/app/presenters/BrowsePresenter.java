@@ -753,6 +753,9 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
                 break;
             case BrowseSection.TYPE_ROW:
                 Observable<List<MediaGroup>> groups = mRowMapping.get(section.getId());
+                if (section.getId() == MediaGroup.TYPE_HOME && !getSignInService().isSigned()) {
+                    groups = GuestHomeFallback.wrap(groups, mRowMapping); // TUBIO: Guest Home with content
+                }
                 updateVideoRows(section, groups, section.isAuthOnly());
                 break;
             case BrowseSection.TYPE_SETTINGS_GRID:

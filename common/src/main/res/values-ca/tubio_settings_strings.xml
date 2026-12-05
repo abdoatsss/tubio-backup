@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Reproducció</string>
+    <string name="tubio_settings_subtitles_audio">Subtítols i àudio</string>
+    <string name="tubio_settings_appearance">Aspecte</string>
+    <string name="tubio_settings_link_phone">Vincula el telèfon i el comandament</string>
+    <string name="tubio_settings_advanced">Avançat</string>
+    <string name="tubio_settings_advanced_more">Avançat…</string>
+</resources>

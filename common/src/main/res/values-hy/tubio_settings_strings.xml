@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Նվագարկում</string>
+    <string name="tubio_settings_subtitles_audio">Ենթագրեր և ձայն</string>
+    <string name="tubio_settings_appearance">Տեսք</string>
+    <string name="tubio_settings_link_phone">Կապել հեռախոսն ու վահանակը</string>
+    <string name="tubio_settings_advanced">Լրացուցիչ</string>
+    <string name="tubio_settings_advanced_more">Լրացուցիչ…</string>
+</resources>

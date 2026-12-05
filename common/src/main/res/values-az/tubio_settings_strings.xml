@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Oxutma</string>
+    <string name="tubio_settings_subtitles_audio">Subtitrlər və audio</string>
+    <string name="tubio_settings_appearance">Görünüş</string>
+    <string name="tubio_settings_link_phone">Telefon və pultu bağla</string>
+    <string name="tubio_settings_advanced">Əlavə</string>
+    <string name="tubio_settings_advanced_more">Əlavə…</string>
+</resources>

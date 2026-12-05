@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Uppspelning</string>
+    <string name="tubio_settings_subtitles_audio">Undertexter och ljud</string>
+    <string name="tubio_settings_appearance">Utseende</string>
+    <string name="tubio_settings_link_phone">Länka mobil och fjärrkontroll</string>
+    <string name="tubio_settings_advanced">Avancerat</string>
+    <string name="tubio_settings_advanced_more">Avancerat…</string>
+</resources>

@@ -6,7 +6,10 @@ Tubio is a client-side app. The Tubio project runs no servers and receives no da
 
 - No analytics, telemetry, ads SDKs or crash reporting are included.
 - No accounts of its own. There is no Tubio login.
-- No automatic update checks: no update source is configured.
+
+## Update checks
+
+Official release builds look for a new version by downloading a small file (`tubio.json`) from the project's GitHub Releases page. This is an ordinary web request to GitHub, which sees your IP address like any website does; no account or usage data is sent. When an update exists, Tubio downloads the APK from the same release and asks you before installing it. You can switch automatic checks off in Settings > About. Debug builds never check.
 
 ## Your YouTube account
 

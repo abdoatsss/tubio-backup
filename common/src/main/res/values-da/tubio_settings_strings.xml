@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Afspilning</string>
+    <string name="tubio_settings_subtitles_audio">Undertekster og lyd</string>
+    <string name="tubio_settings_appearance">Udseende</string>
+    <string name="tubio_settings_link_phone">Forbind telefon og fjernbetjening</string>
+    <string name="tubio_settings_advanced">Avanceret</string>
+    <string name="tubio_settings_advanced_more">Avanceret…</string>
+</resources>

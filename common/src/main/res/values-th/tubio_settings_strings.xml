@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">การเล่น</string>
+    <string name="tubio_settings_subtitles_audio">คำบรรยายและเสียง</string>
+    <string name="tubio_settings_appearance">รูปลักษณ์</string>
+    <string name="tubio_settings_link_phone">เชื่อมโยงโทรศัพท์และรีโมท</string>
+    <string name="tubio_settings_advanced">ขั้นสูง</string>
+    <string name="tubio_settings_advanced_more">ขั้นสูง…</string>
+</resources>

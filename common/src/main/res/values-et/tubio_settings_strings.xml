@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Taasesitus</string>
+    <string name="tubio_settings_subtitles_audio">Subtiitrid ja heli</string>
+    <string name="tubio_settings_appearance">Välimus</string>
+    <string name="tubio_settings_link_phone">Seo telefon ja puldi</string>
+    <string name="tubio_settings_advanced">Täpsemad</string>
+    <string name="tubio_settings_advanced_more">Täpsemad…</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Відтворення</string>
+    <string name="tubio_settings_subtitles_audio">Субтитри та звук</string>
+    <string name="tubio_settings_appearance">Вигляд</string>
+    <string name="tubio_settings_link_phone">Прив\'язка телефона й пульта</string>
+    <string name="tubio_settings_advanced">Додатково</string>
+    <string name="tubio_settings_advanced_more">Додатково…</string>
+</resources>

@@ -275,10 +275,12 @@ public class BrowseFragment extends BrowseSupportFragment implements BrowseView,
                 }
         );
 
-        // TUBIO: the hero is for row sections only; every section change clears the previous art
+        // TUBIO: the hero is for video rows and single video grids. Shorts (portrait art), Settings/More grids, the two-pane
+        // uploads grid and error pages stay plain. Every section change clears the previous art.
         mSectionFragmentFactory.setOnSectionTypeListener(type -> {
             if (mSpotlight != null) {
-                mSpotlight.setActive(type == BrowseSection.TYPE_ROW);
+                mSpotlight.setActive(type == BrowseSection.TYPE_ROW
+                        || type == BrowseSection.TYPE_GRID);
                 mSpotlight.setSidebarShowing(isShowingHeaders());
             }
             if (mCapsule != null) {

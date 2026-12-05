@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Phát lại</string>
+    <string name="tubio_settings_subtitles_audio">Phụ đề &amp; âm thanh</string>
+    <string name="tubio_settings_appearance">Giao diện</string>
+    <string name="tubio_settings_link_phone">Liên kết điện thoại &amp; điều khiển</string>
+    <string name="tubio_settings_advanced">Nâng cao</string>
+    <string name="tubio_settings_advanced_more">Nâng cao…</string>
+</resources>

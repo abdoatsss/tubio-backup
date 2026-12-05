@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Predvajanje</string>
+    <string name="tubio_settings_subtitles_audio">Podnapisi in zvok</string>
+    <string name="tubio_settings_appearance">Videz</string>
+    <string name="tubio_settings_link_phone">Poveži telefon in daljinec</string>
+    <string name="tubio_settings_advanced">Napredno</string>
+    <string name="tubio_settings_advanced_more">Napredno…</string>
+</resources>

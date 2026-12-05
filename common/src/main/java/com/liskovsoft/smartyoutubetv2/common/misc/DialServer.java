@@ -20,6 +20,9 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.MulticastSocket;
 import java.net.NetworkInterface;
+import java.util.List;
+import java.util.ArrayList;
+import java.net.SocketTimeoutException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
@@ -48,6 +51,8 @@ public class DialServer {
     private static final String APP_NAME = "YouTube";
     private static final int HTTP_PORT = 8090;
     private static final int MAX_BODY_SIZE = 16 * 1024;
+    private static final long RESTART_DELAY_MS = 5_000;
+    private static final int SSDP_REJOIN_MS = 3 * 60_000;
     private static DialServer sInstance;
 
     private final Context mContext;
@@ -118,12 +123,43 @@ public class DialServer {
 
     // SSDP
 
+    /**
+     * TUBIO: the socket is reopened after any error and every few minutes, so discovery survives a network that wasn't
+     * up at boot, Wi-Fi reconnects and DHCP changes (before, the thread ended and the TV vanished from the cast menu).
+     */
     private void runSsdp() {
+        while (mRunning) {
+            runSsdpOnce();
+            sleepWhileRunning(RESTART_DELAY_MS);
+        }
+    }
+
+    private void runHttp() {
+        while (mRunning) {
+            runHttpOnce();
+            sleepWhileRunning(RESTART_DELAY_MS);
+        }
+    }
+
+    private void sleepWhileRunning(long delayMs) {
+        if (!mRunning) {
+            return;
+        }
+        try {
+            Thread.sleep(delayMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            mRunning = false;
+        }
+    }
+
+    private void runSsdpOnce() {
         try {
             mSsdpSocket = new MulticastSocket(null);
             mSsdpSocket.setReuseAddress(true);
             mSsdpSocket.bind(new InetSocketAddress(SSDP_PORT));
-            mSsdpSocket.joinGroup(InetAddress.getByName(SSDP_ADDRESS));
+            joinSsdpGroup(mSsdpSocket);
+            mSsdpSocket.setSoTimeout(SSDP_REJOIN_MS); // a timeout reopens the socket: picks up a changed network
             Log.d(TAG, "SSDP listening");
 
             byte[] buffer = new byte[2048];
@@ -140,12 +176,35 @@ public class DialServer {
                 }
                 answerSearch(packet.getAddress(), packet.getPort());
             }
+        } catch (SocketTimeoutException e) {
+            // Quiet network: reopen
         } catch (IOException e) {
             if (mRunning) {
                 Log.e(TAG, "SSDP error: %s", e.getMessage());
             }
         } finally {
             closeQuietly(mSsdpSocket);
+        }
+    }
+
+    /**
+     * Join on every local Wi-Fi/Ethernet interface: the default interface may be the wrong one on boxes with both.
+     */
+    private static void joinSsdpGroup(MulticastSocket socket) throws IOException {
+        InetSocketAddress group = new InetSocketAddress(InetAddress.getByName(SSDP_ADDRESS), SSDP_PORT);
+        boolean joined = false;
+
+        for (NetworkInterface networkInterface : getLanInterfaces()) {
+            try {
+                socket.joinGroup(group, networkInterface);
+                joined = true;
+            } catch (IOException e) {
+                Log.e(TAG, "Can't join SSDP group on %s: %s", networkInterface.getName(), e.getMessage());
+            }
+        }
+
+        if (!joined) {
+            socket.joinGroup(group.getAddress());
         }
     }
 
@@ -173,7 +232,7 @@ public class DialServer {
 
     // HTTP
 
-    private void runHttp() {
+    private void runHttpOnce() {
         try {
             mHttpSocket = new ServerSocket();
             mHttpSocket.setReuseAddress(true);
@@ -188,6 +247,13 @@ public class DialServer {
         } catch (IOException e) {
             if (mRunning) {
                 Log.e(TAG, "HTTP error: %s", e.getMessage());
+            }
+        } finally {
+            if (mHttpSocket != null) {
+                try {
+                    mHttpSocket.close();
+                } catch (IOException ignored) {
+                }
             }
         }
     }
@@ -356,6 +422,18 @@ public class DialServer {
     }
 
     private static String getLocalIp() {
+        for (NetworkInterface networkInterface : getLanInterfaces()) {
+            for (InetAddress address : Collections.list(networkInterface.getInetAddresses())) {
+                if (address instanceof Inet4Address && !address.isLoopbackAddress()) {
+                    return address.getHostAddress();
+                }
+            }
+        }
+        return null;
+    }
+
+    private static List<NetworkInterface> getLanInterfaces() {
+        List<NetworkInterface> result = new ArrayList<>();
         try {
             for (NetworkInterface networkInterface : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!networkInterface.isUp() || networkInterface.isLoopback() || networkInterface.isVirtual()) {
@@ -365,16 +443,12 @@ public class DialServer {
                 if (!name.startsWith("wlan") && !name.startsWith("eth")) {
                     continue;
                 }
-                for (InetAddress address : Collections.list(networkInterface.getInetAddresses())) {
-                    if (address instanceof Inet4Address && !address.isLoopbackAddress()) {
-                        return address.getHostAddress();
-                    }
-                }
+                result.add(networkInterface);
             }
         } catch (SocketException e) {
-            Log.e(TAG, "Can't get local address: %s", e.getMessage());
+            Log.e(TAG, "Can't list network interfaces: %s", e.getMessage());
         }
-        return null;
+        return result;
     }
 
     private static void closeQuietly(DatagramSocket socket) {

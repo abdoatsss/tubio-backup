@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tubio_settings_playback">Přehrávání</string>
+    <string name="tubio_settings_subtitles_audio">Titulky a zvuk</string>
+    <string name="tubio_settings_appearance">Vzhled</string>
+    <string name="tubio_settings_link_phone">Propojit telefon a ovladač</string>
+    <string name="tubio_settings_advanced">Rozšířené</string>
+    <string name="tubio_settings_advanced_more">Rozšířené…</string>
+</resources>
