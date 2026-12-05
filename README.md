@@ -27,7 +27,7 @@ Tubio is built on SmartTube's infrastructure: its YouTube client libraries ([Med
 
 ## Install
 
-1. Download the APK for your device from [Releases](https://github.com/abdelrahmanamerats-alt/tubio/releases):
+1. Download the APK for your device from [Releases](https://github.com/abdoatsss/tubio/releases):
    - `armeabi-v7a`: most TV boxes and sticks (32-bit)
    - `arm64-v8a`: newer 64-bit devices
    - `universal`: works everywhere, larger download
@@ -44,7 +44,7 @@ Tubio runs on Android TV / Google TV 5.0 (API 21) and newer.
 Requirements: JDK 17 and the Android SDK.
 
 ```bash
-git clone --recurse-submodules https://github.com/abdelrahmanamerats-alt/tubio.git
+git clone --recurse-submodules https://github.com/abdoatsss/tubio.git
 cd tubio
 ./gradlew :smarttubetv:assembleRelease
 ```

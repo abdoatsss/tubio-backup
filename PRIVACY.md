@@ -32,4 +32,4 @@ Your Android TV device itself, including Google Play services, may collect data 
 
 ## Questions
 
-Open an issue at https://github.com/abdelrahmanamerats-alt/tubio/issues.
+Open an issue at https://github.com/abdoatsss/tubio/issues.

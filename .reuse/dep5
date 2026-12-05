@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Tubio
-Source: https://github.com/abdelrahmanamerats-alt/tubio
+Source: https://github.com/abdoatsss/tubio
 Comment: Tubio is a fork of SmartTube (https://github.com/yuliskov/SmartTube, MIT).
  The combined work is distributed under AGPL-3.0-or-later. Code originating from SmartTube
  remains under the MIT notice below (also in LICENSE-SMARTTUBE). Vendored third-party
