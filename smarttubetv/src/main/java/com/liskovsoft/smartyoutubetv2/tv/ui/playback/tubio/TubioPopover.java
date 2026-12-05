@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback.tubio;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -70,6 +71,14 @@ public class TubioPopover extends FrameLayout {
         mFade = findViewById(R.id.tubio_popover_fade);
 
         mList.setAdapter(mAdapter);
+        // Rows may stick out sideways (the focused pill is wider than the panel) but never above/below the list:
+        // scrolled rows would draw over the header and under the panel's bottom edge
+        final int overhang = getResources().getDimensionPixelSize(R.dimen.tubio_player_popover_screen_margin);
+        mList.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop || v.getClipBounds() == null) {
+                v.setClipBounds(new Rect(-overhang, 0, right - left + overhang, bottom - top));
+            }
+        });
         mList.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -276,10 +285,53 @@ public class TubioPopover extends FrameLayout {
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_DPAD_DOWN:
-                super.dispatchKeyEvent(event);
+                // Children get the key first (they rarely use it). Then move the focus ourselves: returning true below
+                // stops ViewRootImpl's own focus navigation, which would otherwise be the thing moving between rows.
+                if (!super.dispatchKeyEvent(event) && event.getAction() == KeyEvent.ACTION_DOWN) {
+                    moveFocus(toFocusDirection(event.getKeyCode()));
+                }
                 return true; // never leak navigation to the controls underneath
             default:
                 return super.dispatchKeyEvent(event);
+        }
+    }
+
+    private void moveFocus(int direction) {
+        View focused = findFocus();
+
+        if (focused == null) {
+            mList.requestFocus();
+            return;
+        }
+
+        // Goes through the grid's layout manager: scrolls the list when the next row is off screen
+        View next = focused.focusSearch(direction);
+
+        if (next != null && next != focused && isInside(next)) {
+            next.requestFocus(direction);
+        }
+    }
+
+    private boolean isInside(View view) {
+        for (Object parent = view; parent instanceof View; parent = ((View) parent).getParent()) {
+            if (parent == this) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static int toFocusDirection(int keyCode) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_UP:
+                return FOCUS_UP;
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                return FOCUS_DOWN;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                return FOCUS_LEFT;
+            default:
+                return FOCUS_RIGHT;
         }
     }
 

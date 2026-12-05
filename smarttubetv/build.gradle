@@ -29,8 +29,8 @@ android {
         minSdkVersion 21 // Android TV starts at API 21
         targetSdkVersion project.properties.compileSdkVersion
         missingDimensionStrategy 'default', 'stfdroid'
-        versionCode 2480
-        versionName "1.0.3"
+        versionCode 2481
+        versionName "1.0.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "long", "TIMESTAMP", System.currentTimeMillis() + "L"
 
