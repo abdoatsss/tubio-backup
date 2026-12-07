@@ -8,7 +8,7 @@
 <p align="center"><b>A calm, cinematic YouTube client for Android TV.</b></p>
 
 <p align="center">
-  🤍 <b> Tubio has moved <a href="https://github/abdoatsss/tubio">Open the new Github Repo</a></b> 🤍<br>
+  🤍 <b> Tubio has moved <a href="https://github.com/abdoatsss/tubio">Open the new Github Repo</a></b> 🤍<br>
   <sub>Thank you so much for your support. This repo will now only be used for backup purposes.</sub>
 </p>
 
